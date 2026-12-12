@@ -5,7 +5,7 @@ Aplikasi Streamlit untuk model terpilih Tugas 4 mata kuliah Sains dan Analisis D
 
 - **Model:** HistGradientBoosting, skenario 14 (learning_rate 0,1; max_leaf_nodes 15; 300 pohon),
   dalam pipeline StandardScaler → SMOTENC → model. SMOTENC hanya berlaku saat pelatihan.
-- **Kinerja data uji:** ROC-AUC 0,9578; average precision 0,8833; F1 0,7688.
+- **Kinerja data uji:** ROC-AUC 0,9587; average precision 0,8875; F1 0,7688.
 - **Keluaran:** peluang disetujui, kelompok peluang, dan tindakan sesuai rencana deployment:
 
 | Kelompok | Skor | Tindakan |

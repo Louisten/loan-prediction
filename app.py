@@ -8,7 +8,8 @@ import joblib
 import pandas as pd
 import streamlit as st
 
-from praproses import PENDIDIKAN, RUMAH, TUJUAN, siapkan
+import praproses  # noqa: F401  dibutuhkan saat model.joblib dimuat
+from praproses import PENDIDIKAN, RUMAH, TUJUAN
 
 # Kelompok peluang dan tindakan sesuai rencana deployment (usulan awal).
 KELOMPOK = [
@@ -31,7 +32,7 @@ def muat_model():
 st.set_page_config(page_title="Prediksi Persetujuan Pinjaman", page_icon="🏦")
 st.title("Prediksi Persetujuan Pinjaman")
 st.write("HistGradientBoosting (skenario 14) dari Tugas 4 Sains dan Analisis Data, "
-         "UGM. ROC-AUC data uji 0,9578.")
+         "UGM. ROC-AUC data uji 0,9587.")
 st.caption("Demo akademik. Model dilatih pada dataset Kaggle sintetis dan tidak "
            "untuk keputusan pinjaman sungguhan.")
 
@@ -40,7 +41,7 @@ with st.form("pemohon"):
     usia = kiri.number_input("Usia (tahun)", 20, 100, 30)
     gender = kiri.radio("Jenis kelamin", ["female", "male"], horizontal=True,
                         format_func={"female": "Perempuan", "male": "Laki-laki"}.get)
-    pendidikan = kiri.selectbox("Pendidikan", list(PENDIDIKAN), index=2)
+    pendidikan = kiri.selectbox("Pendidikan", PENDIDIKAN, index=2)
     pendapatan = kiri.number_input("Pendapatan per tahun (USD)", 1.0, value=60000.0, step=1000.0)
     pengalaman = kiri.number_input("Pengalaman kerja (tahun)", 0, 80, 5)
     rumah = kiri.selectbox("Status tempat tinggal", RUMAH, index=3)
@@ -66,7 +67,7 @@ if kirim:
         "previous_loan_defaults_on_file": gagal_bayar,
     }])
     model = muat_model()
-    p = float(model["pipa"].predict_proba(siapkan(mentah)[model["kolom"]])[0, 1])
+    p = float(model["pipa"].predict_proba(mentah[model["kolom"]])[0, 1])
     _, nama, kotak, tindakan = next(k for k in KELOMPOK if p >= k[0])
 
     a, b, c = st.columns(3)
